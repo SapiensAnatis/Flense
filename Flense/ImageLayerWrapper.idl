@@ -6,5 +6,6 @@ namespace Flense
     {
         String Command { get; };
         Flense.FilesystemTreeNode FilesystemChanges { get; };
+        UInt64 Size { get; };
     }
 }
