@@ -1,9 +1,17 @@
 # Flense
 
-> flense /ˈflɛns/ (v) to strip the blubber or skin from, as from a whale.
 
-A WinUI 3 desktop app for analysing Docker images, following in the footsteps of [wagoodman/dive](https://github.com/wagoodman/dive) or
-[fudanglp/peel](https://github.com/fudanglp/peel).
+<p align="center">
+  <img src="Images/Logo.webp" width="300"/>
+</p>
+
+<p align="center" style="font-family: serif; font-size: 1.3rem">
+   <i>flense /ˈflɛns/ (v) to strip the blubber or skin from, as from a whale.</i>
+</p>
+
+A WinUI 3 desktop app for analysing Docker images, similar to [wagoodman/dive](https://github.com/wagoodman/dive), [fudanglp/peel](https://github.com/fudanglp/peel), and [h33333333/xray](https://github.com/h33333333/xray).
+
+It is the first tool for this purpose that offers a native GUI, and aims to beat the competition on image parsing speed.
 
 ![Screenshot of Flense UI, showing image diff view](./Images/DiffView.png)
 
@@ -152,3 +160,7 @@ To use it, run the script:
 ```
 
 The script tries to fix container permissions as it enters, because named volumes on Windows seem to be a nightmare to deal with in this regard. If Claude reports that it can't write transcripts or keeps making you log in again, there is probably a permissions issue that the script has been unable to fix.
+
+### Acknowledgements
+
+- [frostfiresoul](https://x.com/frostfiresoul) for creating the application icon and logo

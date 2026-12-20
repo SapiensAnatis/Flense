@@ -28,7 +28,7 @@
             BackRequested="AppTitleBar_BackRequested"
             IsBackButtonVisible="False">
             <TitleBar.IconSource>
-                <FontIconSource Glyph="&#xF4AA;" />
+                <ImageIconSource ImageSource="ms-appx:///Assets/Square44x44Logo.png" />
             </TitleBar.IconSource>
         </TitleBar>
 
