@@ -53,7 +53,7 @@ namespace winrt::Flense::implementation
         }
         catch (const winrt::hresult_canceled&)
         {
-            if (Frame().CanGoBack() && !m_navigatedAway)
+            if (!m_navigatedAway && Frame().CanGoBack())
             {
                 Frame().GoBack();
             }
