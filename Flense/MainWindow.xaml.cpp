@@ -27,11 +27,15 @@ namespace winrt::Flense::implementation
         ExtendsContentIntoTitleBar(true);
         SetTitleBar(AppTitleBar());
 
-        // Set Alt+Tab icon
+        // Set Alt+Tab and Task Manager icons
         const auto handle = GetModuleHandleW(nullptr);
         const auto icon = static_cast<HICON>(
             LoadImageW(handle, MAKEINTRESOURCEW(IDI_APPICON), IMAGE_ICON, 0, 0, LR_DEFAULTSIZE | LR_SHARED));
-        AppWindow().SetIcon(winrt::Microsoft::UI::GetIconIdFromIcon(icon));
+
+        if (icon)
+        {
+            AppWindow().SetIcon(winrt::Microsoft::UI::GetIconIdFromIcon(icon));
+        }
 
 #if defined(_DEBUG)
         AppMenuBar().Items().Append(winrt::Flense::DeveloperMenuBarItem());
