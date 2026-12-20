@@ -56,6 +56,12 @@ namespace winrt::Flense::implementation
 
     fire_and_forget MainWindow::OpenImageList_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
     {
+        if (rootFrame().Content().try_as<winrt::Flense::ImageSelectionPage>())
+        {
+            // Nothing to do
+            co_return;
+        }
+
         auto lifetime = get_strong();
 
         co_await NavigateWithConfirmation(
