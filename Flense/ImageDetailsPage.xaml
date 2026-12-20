@@ -8,6 +8,12 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
+    <Page.Resources>
+        <ResourceDictionary>
+            <local:FileSizeStringConverter x:Key="FileSizeStringConverter" />
+        </ResourceDictionary>
+    </Page.Resources>
+
     <Grid>
         <Grid
             x:Name="LoadingGrid"
@@ -113,7 +119,21 @@
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="local:ImageLayerWrapper">
                                 <StackPanel>
-                                    <TextBlock Text="{x:Bind Command}" TextTrimming="CharacterEllipsis" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="4*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            Text="{x:Bind Command}"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            HorizontalAlignment="Right"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind Size, Converter={StaticResource FileSizeStringConverter}}" />
+                                    </Grid>
                                 </StackPanel>
                             </DataTemplate>
                         </ListView.ItemTemplate>
@@ -166,18 +186,10 @@
                             <Button.Flyout>
                                 <Flyout Placement="Bottom">
                                     <StackPanel Spacing="8">
-                                        <CheckBox
-                                            Content="Unchanged"
-                                            IsChecked="{x:Bind ViewModel.ShowUnchanged, Mode=TwoWay}" />
-                                        <CheckBox
-                                            Content="Added"
-                                            IsChecked="{x:Bind ViewModel.ShowAdded, Mode=TwoWay}" />
-                                        <CheckBox
-                                            Content="Modified"
-                                            IsChecked="{x:Bind ViewModel.ShowModified, Mode=TwoWay}" />
-                                        <CheckBox
-                                            Content="Removed"
-                                            IsChecked="{x:Bind ViewModel.ShowRemoved, Mode=TwoWay}" />
+                                        <CheckBox Content="Unchanged" IsChecked="{x:Bind ViewModel.ShowUnchanged, Mode=TwoWay}" />
+                                        <CheckBox Content="Added" IsChecked="{x:Bind ViewModel.ShowAdded, Mode=TwoWay}" />
+                                        <CheckBox Content="Modified" IsChecked="{x:Bind ViewModel.ShowModified, Mode=TwoWay}" />
+                                        <CheckBox Content="Removed" IsChecked="{x:Bind ViewModel.ShowRemoved, Mode=TwoWay}" />
                                     </StackPanel>
                                 </Flyout>
                             </Button.Flyout>

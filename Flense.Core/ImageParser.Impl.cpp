@@ -498,7 +498,7 @@ namespace Flense::Core
                 return CollapseWhitespace(commands.at(layerNum));
             }();
 
-            layers.emplace_back(std::move(layerLabel), currentFsSnapshot);
+            layers.emplace_back(std::move(layerLabel), currentFsSnapshot, diff->Data().size);
         }
 
         return Image{

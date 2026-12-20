@@ -24,6 +24,11 @@ namespace winrt::Flense::implementation
         return m_filesystemChanges;
     }
 
+    std::uint64_t ImageLayerWrapper::Size() const
+    {
+        return m_layer.Size();
+    }
+
     void ImageLayerWrapper::UnloadTree()
     {
         m_filesystemChanges = nullptr;

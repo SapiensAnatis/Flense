@@ -16,6 +16,7 @@ namespace winrt::Flense::implementation
         wil::single_threaded_property<winrt::hstring> Command;
 
         winrt::Flense::FilesystemTreeNode FilesystemChanges();
+        std::uint64_t Size() const;
 
         void UnloadTree();
 

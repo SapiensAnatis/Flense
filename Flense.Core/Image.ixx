@@ -8,8 +8,8 @@ export namespace Flense::Core
     class ImageLayer
     {
       public:
-        ImageLayer(std::string command, FilesystemChangeTreeNodeRef filesystemChanges)
-            : m_command(std::move(command)), m_filesystemChanges(std::move(filesystemChanges))
+        ImageLayer(std::string command, FilesystemChangeTreeNodeRef filesystemChanges, std::uint64_t size)
+            : m_command(std::move(command)), m_filesystemChanges(std::move(filesystemChanges)), m_size(size)
         {
         }
 
@@ -23,9 +23,15 @@ export namespace Flense::Core
             return m_filesystemChanges;
         }
 
+        [[nodiscard]] std::uint64_t Size() const
+        {
+            return m_size;
+        }
+
       private:
         std::string m_command;
         FilesystemChangeTreeNodeRef m_filesystemChanges;
+        std::uint64_t m_size;
     };
 
     struct Image
