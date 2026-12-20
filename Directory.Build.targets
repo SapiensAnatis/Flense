@@ -14,6 +14,15 @@
 	We pre-build the clang .pcms using the module dependency graph that MSBuild has already worked
 	out for us, and pass them as AdditionalOptions to clang-tidy.
   -->
+  <!--
+    MSVC 14.52 maps LanguageStandard stdcpp23 to /std:c++23, which the clang-cl that ships with Visual Studio does
+    not recognise yet. It ignores the flag and falls back to its default standard, so nothing involving modules
+    parses. Clang does understand the older spelling, so we pass that to clang-tidy and to the .pcm builds below.
+  -->
+  <PropertyGroup>
+    <ClangTidyAdditionalOptions>$(ClangTidyAdditionalOptions) /std:c++23preview</ClangTidyAdditionalOptions>
+  </PropertyGroup>
+
   <PropertyGroup>
     <ClangTidyDependsOn>$(ClangTidyDependsOn);BuildClangTidyModuleBmis</ClangTidyDependsOn>
   </PropertyGroup>
