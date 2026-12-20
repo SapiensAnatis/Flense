@@ -8,6 +8,7 @@
 
 #include "AboutDialog.xaml.h"
 #include "AppVersion.h"
+#include "FilePicker.h"
 #include "winrt/Flense.h"
 
 using namespace winrt;
@@ -38,6 +39,29 @@ namespace winrt::Flense::implementation
         return winrt::Flense::TitleBarService::Instance();
     }
 
+    fire_and_forget MainWindow::OpenArchive_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
+    {
+        auto lifetime = get_strong();
+
+        const winrt::Microsoft::Windows::Storage::Pickers::PickFileResult result =
+            co_await PickImageArchiveAsync(AppWindow().Id());
+
+        if (result)
+        {
+            co_await NavigateWithConfirmation([this, result] {
+                rootFrame().Navigate(xaml_typename<Flense::ImageDetailsPage>(), box_value(result.Path()));
+            });
+        }
+    }
+
+    fire_and_forget MainWindow::OpenImageList_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
+    {
+        auto lifetime = get_strong();
+
+        co_await NavigateWithConfirmation(
+            [this] { rootFrame().Navigate(xaml_typename<Flense::ImageSelectionPage>()); });
+    }
+
     void MainWindow::Exit_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
     {
         Application::Current().Exit();
@@ -51,35 +75,14 @@ namespace winrt::Flense::implementation
     winrt::fire_and_forget MainWindow::AppTitleBar_BackRequested(const Controls::TitleBar& /* sender */,
                                                                  const IInspectable& /* args */)
     {
-        auto lifetime = get_strong();
-
-        auto detailsPage = rootFrame().Content().try_as<winrt::Flense::ImageDetailsPage>();
-        if (!detailsPage || detailsPage.ViewModel().HasFailed())
+        if (!rootFrame().CanGoBack())
         {
-            if (rootFrame().CanGoBack())
-            {
-                rootFrame().GoBack();
-            }
             co_return;
         }
 
-        Controls::ContentDialog dialog;
-        dialog.Title(box_value(L"Close image analysis?"));
-        dialog.Content(box_value(L"You'll return to the main screen."));
-        dialog.PrimaryButtonText(L"Close");
-        dialog.CloseButtonText(L"Cancel");
-        dialog.DefaultButton(Controls::ContentDialogButton::Primary);
+        auto lifetime = get_strong();
 
-        // UI Automation invokes the back button through ProgrammaticClick, which ignores the open
-        // dialog's input blocker and so can raise this a second time. DialogService drops the second
-        // request, which arrives here as None.
-        const auto result = co_await DialogService::Instance().ShowAsync(dialog);
-
-        if (result && result.Value() == Controls::ContentDialogResult::Primary && rootFrame().CanGoBack())
-        {
-            detailsPage.CancelLoading();
-            rootFrame().GoBack();
-        }
+        co_await NavigateWithConfirmation([this] { rootFrame().GoBack(); });
     }
 
     winrt::fire_and_forget MainWindow::About_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
@@ -145,4 +148,49 @@ namespace winrt::Flense::implementation
             co_await DialogService::Instance().ShowAsync(dialog);
         }
     }
+
+    template <typename TNavigateFunc>
+    winrt::Windows::Foundation::IAsyncAction MainWindow::NavigateWithConfirmation(TNavigateFunc func)
+    {
+        const auto removeImageDetailsPageFromBackStack = [this] {
+            // Don't allow navigating back to a details page that has been closed - we don't use page caching so this
+            // will parse the image again from scratch which is potentially surprising / confusing
+
+            auto backStack = rootFrame().BackStack();
+            if (backStack.Size() > 0 && backStack.GetAt(backStack.Size() - 1).SourcePageType().Name ==
+                                            xaml_typename<Flense::ImageDetailsPage>().Name)
+            {
+                backStack.RemoveAtEnd();
+            }
+        };
+
+        auto detailsPage = rootFrame().Content().try_as<winrt::Flense::ImageDetailsPage>();
+        if (!detailsPage || detailsPage.ViewModel().HasFailed())
+        {
+            // Not on details page or on error screen of details page
+
+            func();
+
+            removeImageDetailsPageFromBackStack();
+
+            co_return;
+        }
+
+        Controls::ContentDialog dialog;
+        dialog.Title(box_value(L"Close image analysis?"));
+        dialog.Content(box_value(L"You'll have to re-open this image to see these results again."));
+        dialog.PrimaryButtonText(L"Close");
+        dialog.CloseButtonText(L"Cancel");
+        dialog.DefaultButton(Controls::ContentDialogButton::Primary);
+
+        const auto result = co_await DialogService::Instance().ShowAsync(dialog);
+
+        if (result && result.Value() == Controls::ContentDialogResult::Primary)
+        {
+            func();
+
+            removeImageDetailsPageFromBackStack();
+        }
+    }
+
 } // namespace winrt::Flense::implementation

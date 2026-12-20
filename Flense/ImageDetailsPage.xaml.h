@@ -36,6 +36,7 @@ namespace winrt::Flense::implementation
       private:
         winrt::Flense::ImageDetailsViewModel m_viewModel;
         winrt::Windows::Foundation::IAsyncAction m_loadAsyncAction{nullptr};
+        bool m_navigatedAway{false};
     };
 } // namespace winrt::Flense::implementation
 

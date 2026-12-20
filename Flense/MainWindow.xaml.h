@@ -22,13 +22,24 @@ namespace winrt::Flense::implementation
         winrt::fire_and_forget AppTitleBar_BackRequested(const winrt::Microsoft::UI::Xaml::Controls::TitleBar& sender,
                                                          const winrt::Windows::Foundation::IInspectable& args);
 
+        winrt::fire_and_forget OpenArchive_Click(const winrt::Windows::Foundation::IInspectable& sender,
+                                                 const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
+
+        winrt::fire_and_forget OpenImageList_Click(const winrt::Windows::Foundation::IInspectable& sender,
+                                                   const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
+
         void Exit_Click(const winrt::Windows::Foundation::IInspectable& sender,
                         const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
+
         winrt::fire_and_forget About_Click(const winrt::Windows::Foundation::IInspectable& sender,
                                            const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
 
         winrt::fire_and_forget ReportABug_Click(const winrt::Windows::Foundation::IInspectable& sender,
                                                 const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
+
+      private:
+        template <typename TNavigateFunc>
+        winrt::Windows::Foundation::IAsyncAction NavigateWithConfirmation(TNavigateFunc navigateFunc);
     };
 } // namespace winrt::Flense::implementation
 

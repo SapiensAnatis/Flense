@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "FilePicker.h"
 #include "ImageDetailsPage.xaml.h"
 #include "ImageSelectionPage.xaml.h"
 #include "LandingPage.xaml.h"
@@ -23,17 +24,12 @@ namespace winrt::Flense::implementation
     {
         if (auto button = sender.try_as<Controls::Button>())
         {
+            auto lifetime = get_strong();
+
             button.IsEnabled(false);
 
-            FileOpenPicker picker{button.XamlRoot().ContentIslandEnvironment().AppWindowId()};
-
-            picker.CommitButtonText(L"Upload Image");
-            picker.SuggestedStartLocation(PickerLocationId::Downloads);
-            picker.ViewMode(PickerViewMode::List);
-            picker.FileTypeFilter().Append(L".tar");
-            picker.FileTypeFilter().Append(L".gz");
-
-            const PickFileResult result = co_await picker.PickSingleFileAsync();
+            const PickFileResult result =
+                co_await PickImageArchiveAsync(button.XamlRoot().ContentIslandEnvironment().AppWindowId());
 
             button.IsEnabled(true);
 

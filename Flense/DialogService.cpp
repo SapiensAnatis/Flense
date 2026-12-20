@@ -18,6 +18,8 @@ namespace winrt::Flense::implementation
     {
         if (m_showing)
         {
+            // In some situations with UI automation you can trigger a dialog while another is already showing, which
+            // makes WinUI throw. This wrapper avoids this by just ignoring the second request
             co_return nullptr;
         }
 

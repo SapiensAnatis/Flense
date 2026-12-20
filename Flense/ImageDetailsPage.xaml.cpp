@@ -53,7 +53,7 @@ namespace winrt::Flense::implementation
         }
         catch (const winrt::hresult_canceled&)
         {
-            if (Frame().CanGoBack())
+            if (Frame().CanGoBack() && !m_navigatedAway)
             {
                 Frame().GoBack();
             }
@@ -78,8 +78,12 @@ namespace winrt::Flense::implementation
 
     void ImageDetailsPage::OnNavigatedFrom(const NavigationEventArgs& /* e */)
     {
+        m_navigatedAway = true;
+
         // The title reflects the image this page is showing, so it must not outlive the navigation.
         TitleBarService::Instance().Reset();
+
+        CancelLoading();
     }
 
     void ImageDetailsPage::CancelLoadingButton_Click(const IInspectable& /* sender */, const RoutedEventArgs& /* e */)
