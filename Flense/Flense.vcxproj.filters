@@ -86,6 +86,9 @@
     <ClCompile Include="StringComparison.cpp">
       <Filter>Helpers</Filter>
     </ClCompile>
+    <ClCompile Include="FilePicker.cpp">
+      <Filter>Helpers</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -101,6 +104,9 @@
       <Filter>Helpers</Filter>
     </ClInclude>
     <ClInclude Include="AppVersion.h">
+      <Filter>Helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="FilePicker.h">
       <Filter>Helpers</Filter>
     </ClInclude>
   </ItemGroup>

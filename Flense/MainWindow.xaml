@@ -34,6 +34,16 @@
 
         <MenuBar x:Name="AppMenuBar" Grid.Row="1">
             <MenuBarItem Title="File">
+                <MenuFlyoutItem Click="OpenArchive_Click" Text="Open archive">
+                    <MenuFlyoutItem.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="O" Modifiers="Control" />
+                    </MenuFlyoutItem.KeyboardAccelerators>
+                </MenuFlyoutItem>
+                <MenuFlyoutItem Click="OpenImageList_Click" Text="Open image from list">
+                    <MenuFlyoutItem.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="O" Modifiers="Control,Shift" />
+                    </MenuFlyoutItem.KeyboardAccelerators>
+                </MenuFlyoutItem>
                 <MenuFlyoutItem Click="Exit_Click" Text="Exit" />
             </MenuBarItem>
             <MenuBarItem Title="Help">

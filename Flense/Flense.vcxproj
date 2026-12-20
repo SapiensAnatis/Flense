@@ -141,6 +141,7 @@
       <DependentUpon>DockerEngineImage.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClInclude>
+    <ClInclude Include="FilePicker.h" />
     <ClInclude Include="FileSizeStringConverter.h">
       <DependentUpon>FileSizeStringConverter.idl</DependentUpon>
       <SubType>Code</SubType>
@@ -259,6 +260,7 @@
       <DependentUpon>DockerEngineImage.idl</DependentUpon>
       <SubType>Code</SubType>
     </ClCompile>
+    <ClCompile Include="FilePicker.cpp" />
     <ClCompile Include="FileSizeStringConverter.cpp">
       <DependentUpon>FileSizeStringConverter.idl</DependentUpon>
       <SubType>Code</SubType>
