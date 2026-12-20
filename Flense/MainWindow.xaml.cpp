@@ -9,6 +9,7 @@
 #include "AboutDialog.xaml.h"
 #include "AppVersion.h"
 #include "FilePicker.h"
+#include "resource.h"
 #include "winrt/Flense.h"
 
 using namespace winrt;
@@ -25,6 +26,12 @@ namespace winrt::Flense::implementation
         MainWindowT::InitializeComponent();
         ExtendsContentIntoTitleBar(true);
         SetTitleBar(AppTitleBar());
+
+        // Set Alt+Tab icon
+        const auto handle = GetModuleHandleW(nullptr);
+        const auto icon = static_cast<HICON>(
+            LoadImageW(handle, MAKEINTRESOURCEW(IDI_APPICON), IMAGE_ICON, 0, 0, LR_DEFAULTSIZE | LR_SHARED));
+        AppWindow().SetIcon(winrt::Microsoft::UI::GetIconIdFromIcon(icon));
 
 #if defined(_DEBUG)
         AppMenuBar().Items().Append(winrt::Flense::DeveloperMenuBarItem());
