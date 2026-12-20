@@ -94,4 +94,12 @@ namespace winrt::Flense::implementation
             m_loadAsyncAction.Cancel();
         }
     }
+
+    void ImageDetailsPage::CtrlFKeyboardAccelerator_Invoked(
+        const winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator& /* sender */,
+        const winrt::Microsoft::UI::Xaml::Input::KeyboardAcceleratorInvokedEventArgs& args)
+    {
+        this->SearchTextBox().Focus(winrt::Microsoft::UI::Xaml::FocusState::Programmatic);
+        args.Handled(true);
+    }
 } // namespace winrt::Flense::implementation

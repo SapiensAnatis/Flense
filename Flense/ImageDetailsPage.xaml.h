@@ -29,6 +29,10 @@ namespace winrt::Flense::implementation
 
         void CancelLoading();
 
+        void CtrlFKeyboardAccelerator_Invoked(
+            const winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator& sender,
+            const winrt::Microsoft::UI::Xaml::Input::KeyboardAcceleratorInvokedEventArgs& args);
+
       private:
         winrt::Flense::ImageDetailsViewModel m_viewModel;
         winrt::Windows::Foundation::IAsyncAction m_loadAsyncAction{nullptr};
