@@ -129,4 +129,19 @@ namespace winrt::Flense::implementation
                               std::ranges::to<std::vector>();
         Images.ReplaceAll(filteredImages);
     }
+
+    Windows::Foundation::IAsyncAction ImageSelectionViewModel::WakeUpDockerEngine()
+    {
+        co_await winrt::resume_background();
+
+        auto cancellation = co_await get_cancellation_token();
+
+        std::stop_source stopSource;
+        cancellation.callback([stopSource]() mutable { stopSource.request_stop(); });
+
+        ::Flense::Core::DockerClient dockerClient;
+
+        dockerClient.WakeUpEngine(stopSource.get_token());
+    }
+
 } // namespace winrt::Flense::implementation

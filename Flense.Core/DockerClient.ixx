@@ -29,6 +29,8 @@ export namespace Flense::Core
         /// <exception cref="std::runtime_error">An error occurred talking to the Docker engine.</exception>
         [[nodiscard]] HttpResponse ExportImage(std::string_view tag, std::stop_token stopToken = {}) const;
 
+        void WakeUpEngine(std::stop_token stopToken = {}) const;
+
       private:
         DockerTransport m_transport;
     };

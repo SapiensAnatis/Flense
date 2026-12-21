@@ -26,15 +26,15 @@ namespace winrt::Flense::implementation
 
         try
         {
-            m_loadAsyncAction = ViewModel().LoadImageList();
-            co_await m_loadAsyncAction;
+            m_pendingCoroutine = ViewModel().LoadImageList();
+            co_await m_pendingCoroutine;
         }
         catch (const winrt::hresult_canceled&)
         {
             cancelled = true;
         }
 
-        m_loadAsyncAction = nullptr;
+        m_pendingCoroutine = nullptr;
 
         if (m_navigatedAway)
         {
@@ -44,6 +44,22 @@ namespace winrt::Flense::implementation
         if (cancelled && Frame().CanGoBack())
         {
             Frame().GoBack();
+        }
+        else if (!cancelled)
+        {
+            // Assume the user is about to select and export an image, so start waking up the engine from Resource Saver
+            // in the background
+            try
+            {
+                m_pendingCoroutine = ViewModel().WakeUpDockerEngine();
+                co_await m_pendingCoroutine;
+            }
+            catch (...) // NOLINT(bugprone-empty-catch)
+            {
+                // Ignore errors (this is a fire_and_forget so they would crash the process)
+                // Also not critical that this works as it's a hedge against a slow first export, not critical
+                // functionality
+            }
         }
     }
 
@@ -60,9 +76,9 @@ namespace winrt::Flense::implementation
 
     void ImageSelectionPage::CancelLoading()
     {
-        if (m_loadAsyncAction)
+        if (m_pendingCoroutine)
         {
-            m_loadAsyncAction.Cancel();
+            m_pendingCoroutine.Cancel();
         }
     }
 

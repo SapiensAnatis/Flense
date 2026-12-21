@@ -16,5 +16,6 @@ namespace Flense
         String SearchQuery;
 
         Windows.Foundation.IAsyncAction LoadImageList();
+        Windows.Foundation.IAsyncAction WakeUpDockerEngine();
     }
 }

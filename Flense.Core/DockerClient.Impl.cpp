@@ -351,4 +351,25 @@ namespace Flense::Core
 
         return response;
     }
+
+    void DockerClient::WakeUpEngine(const std::stop_token stopToken) const
+    {
+        // Docker Desktop features a 'resource saver' mode that it goes into if no containers are running for a few
+        // minutes. If in this state, the first request to export an image has to wait an additional 4-5 seconds.
+        //
+        // If we think an export is imminently about to happen, we can run this function in the background of the UI
+        // so that the first export won't stall for seconds while the engine wakes up.
+        //
+        // The method/hack we use to wake up the engine is to request the export of an invalid image name. Compared to
+        // something like running library/helloworld or pulling a valid image, this doesn't leave behind any trace.
+
+        static std::string invalidImageTag = UrlEncode("-FLENSE-WAKE-UP:invalid");
+
+        HttpRequest request(HttpMethod::Get, std::format("/{}/images/{}/get", ApiVersion, invalidImageTag));
+        request.AddHeader("Host", "localhost");
+        request.AddHeader("Connection", "close");
+        request.AddHeader("Accept", "application/x-tar");
+
+        auto discard = m_transport.SendRequest(request, stopToken);
+    }
 } // namespace Flense::Core

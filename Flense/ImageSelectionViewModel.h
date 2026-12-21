@@ -44,6 +44,8 @@ namespace winrt::Flense::implementation
 
         winrt::Windows::Foundation::IAsyncAction LoadImageList();
 
+        winrt::Windows::Foundation::IAsyncAction WakeUpDockerEngine();
+
       private:
         void ApplySearchFilter();
 
