@@ -42,7 +42,7 @@ namespace winrt::Flense::implementation
         void CancelLoading();
         void SelectImage(const winrt::Flense::DockerEngineImage& image);
 
-        winrt::Windows::Foundation::IAsyncAction m_loadAsyncAction{nullptr};
+        winrt::Windows::Foundation::IAsyncAction m_pendingCoroutine{nullptr};
         bool m_navigatedAway = false;
     };
 } // namespace winrt::Flense::implementation
