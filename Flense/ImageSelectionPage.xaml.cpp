@@ -9,6 +9,7 @@ import std;
 
 using namespace winrt;
 using namespace winrt::Microsoft::UI::Xaml;
+using namespace winrt::Microsoft::UI::Xaml::Input;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -115,5 +116,12 @@ namespace winrt::Flense::implementation
         {
             Frame().GoBack();
         }
+    }
+
+    void ImageSelectionPage::CtrlFKeyboardAccelerator_Invoked(const KeyboardAccelerator& /* sender */,
+                                                              const KeyboardAcceleratorInvokedEventArgs& args)
+    {
+        ImageSearchBox().Focus(FocusState::Programmatic);
+        args.Handled(true);
     }
 } // namespace winrt::Flense::implementation

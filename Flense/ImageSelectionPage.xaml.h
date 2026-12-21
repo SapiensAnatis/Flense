@@ -34,6 +34,10 @@ namespace winrt::Flense::implementation
         void LoadFailureBackButton_Loaded(const winrt::Windows::Foundation::IInspectable& sender,
                                           const winrt::Microsoft::UI::Xaml::RoutedEventArgs& e);
 
+        void CtrlFKeyboardAccelerator_Invoked(
+            const winrt::Microsoft::UI::Xaml::Input::KeyboardAccelerator& sender,
+            const winrt::Microsoft::UI::Xaml::Input::KeyboardAcceleratorInvokedEventArgs& args);
+
       private:
         void CancelLoading();
         void SelectImage(const winrt::Flense::DockerEngineImage& image);
