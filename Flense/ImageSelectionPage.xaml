@@ -93,7 +93,15 @@
                 Grid.Column="1"
                 VerticalAlignment="Bottom"
                 PlaceholderText="Search"
-                Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                Text="{x:Bind ViewModel.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.KeyboardAccelerators>
+                    <KeyboardAccelerator
+                        Key="F"
+                        x:Name="CtrlFKeyboardAccelerator"
+                        Invoked="CtrlFKeyboardAccelerator_Invoked"
+                        Modifiers="Control" />
+                </TextBox.KeyboardAccelerators>
+            </TextBox>
             <ItemsView
                 x:Name="ImageList"
                 Grid.Row="1"
